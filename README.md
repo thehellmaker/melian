@@ -90,6 +90,24 @@ const result = await governor.call(ctx, { server: "calendar", tool: "list_events
 
 `runTool` is your existing tool dispatch — Melian wraps it; it does not replace it.
 
+## CLI (for agentic setup & governance)
+
+Melian ships a config-driven CLI. Data commands emit JSON, so an agent can drive setup and gate its own tool use by shelling out.
+
+```bash
+melian init                                   # write melian.config.json
+melian server add calendar tools.json         # register a server (pending)
+melian server approve calendar                # approve it
+melian scan tools.json                         # risk verdict per tool (JSON)
+melian tools --token <token>                   # tools visible to a principal (governed)
+melian check --token <token> --server calendar --tool create_event   # { "allowed": false, "reason": ... }
+melian audit --limit 20                        # recent decisions (JSON)
+```
+
+`melian check` is the agentic primitive: before a harness lets an agent call a tool, it asks Melian whether that principal may make that call, and gets back a JSON allow/deny with a reason — every decision appended to the audit log.
+
+Config lives in `melian.config.json` (path overridable with `--config` or `$MELIAN_CONFIG`): principals (token → roles), a first-match `policy`, registered `servers`, the `threatBlockLevel`, and the `auditLog` path.
+
 ## Extending
 
 - **New enforcement rule?** Implement `Middleware` and add it to the kernel array.
