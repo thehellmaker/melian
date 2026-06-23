@@ -1,0 +1,43 @@
+{
+  "name": "melian",
+  "version": "0.1.0",
+  "description": "An invisible ward around your MCP tools. Vendor-neutral governance middleware for Model Context Protocol servers: auth brokering, ABAC per-tool policy, audit, server registry with approval, and static threat scanning. No gateway required.",
+  "license": "Apache-2.0",
+  "author": "thehellmaker",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/thehellmaker/melian.git"
+  },
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc",
+    "demo": "tsc && node dist/examples/demo.js",
+    "test": "tsc && node --test \"dist/**/*.test.js\"",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "governance",
+    "authorization",
+    "abac",
+    "audit",
+    "security",
+    "middleware"
+  ],
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  }
+}
